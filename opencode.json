@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "python3 -m runtime.sensors": "allow",
+      "npm test": "allow",
+      "npm run eval": "allow",
+      "node --experimental-strip-types control/cli.ts *": "allow",
+      "git status": "allow",
+      "git diff *": "allow",
+      "git commit *": "allow",
+      "git push --force *": "deny",
+      "git reset --hard *": "deny",
+      "rm -rf *": "deny"
+    }
+  },
+  "mcp": {
+    "rsc-brain": {
+      "type": "remote",
+      "url": "${RSC_BRAIN_URL}/mcp",
+      "enabled": true
+    }
+  }
+}

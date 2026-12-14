@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "allowed": [
+      "run_shell_command(python3 -m runtime.sensors)",
+      "run_shell_command(npm test)",
+      "run_shell_command(npm run eval)",
+      "run_shell_command(node --experimental-strip-types control/cli.ts *)",
+      "run_shell_command(git status)",
+      "run_shell_command(git diff *)",
+      "run_shell_command(git commit *)"
+    ]
+  },
+  "mcpServers": {
+    "rsc-brain": {
+      "command": "rsc-brain",
+      "args": [
+        "bridge",
+        "--url",
+        "${RSC_BRAIN_URL}/mcp"
+      ]
+    }
+  }
+}

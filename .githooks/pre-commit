@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Respaldo de seguridad agnóstico de cliente (OpenCode, Gemini CLI, Codex, terminal).
+# Activar con: git config core.hooksPath .githooks
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")"
+if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+  echo "[ai-factory pre-commit] BLOQUEADO: prohibido hacer commit directo en '$branch'. Crea una rama o worktree." >&2
+  exit 1
+fi
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACM)"
+if [ -n "$staged_files" ]; then
+  for file in $staged_files; do
+    base="$(basename "$file")"
+    if [[ "$base" == .env* && "$base" != ".env.example" ]]; then
+      echo "[ai-factory pre-commit] BLOQUEADO: intento de commitear archivo de entorno '$file'." >&2
+      exit 1
+    fi
+    if git show ":$file" 2>/dev/null | grep -Eq '(sk-ant-[A-Za-z0-9_-]{12,}|sk-proj-[A-Za-z0-9_-]{12,}|AIza[0-9A-Za-z_-]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)'; then
+      echo "[ai-factory pre-commit] BLOQUEADO: posible secreto detectado en '$file'." >&2
+      exit 1
+    fi
+  done
+fi
+
+if command -v python3 >/dev/null 2>&1 && [ -f "runtime/sensors.py" ]; then
+  python3 -m runtime.sensors
+fi

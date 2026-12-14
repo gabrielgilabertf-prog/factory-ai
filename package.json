@@ -1,0 +1,15 @@
+{
+  "name": "meta-harness-control",
+  "version": "0.4.1",
+  "type": "module",
+  "scripts": {
+    "route": "node --experimental-strip-types control/cli.ts route",
+    "check-hook": "node --experimental-strip-types control/cli.ts hook",
+    "sync-runtimes": "node --experimental-strip-types control/cli.ts sync-runtimes",
+    "eval": "node --experimental-strip-types control/cli.ts eval",
+    "test": "node --experimental-strip-types --test tests/agent-harness/*.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

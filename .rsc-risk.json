@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "trunks": ["main", "develop"],
+  "rules": [
+    {
+      "class": "editor",
+      "tier": 0,
+      "path": "^\\.vscode/settings\\.json$",
+      "because": "Preferencias locales de editor sin impacto en ejecución."
+    },
+    {
+      "class": "schema",
+      "tier": 2,
+      "path": "\\.(sql|prisma)$",
+      "because": "Cambios de esquema o migración requieren revisión adversarial."
+    }
+  ]
+}

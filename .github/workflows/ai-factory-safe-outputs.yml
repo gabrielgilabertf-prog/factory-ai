@@ -1,0 +1,38 @@
+name: AI Factory Safe Outputs
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: ["feat/**", "factory/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-factory-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Deterministic Sensors
+        run: python3 -m runtime.sensors
+
+      - name: Run Harness Control & Factory Tests
+        run: npm test
+
+      - name: Run Python Harness Tests
+        run: python3 -m unittest discover -s tests/agent-harness -p "test_*.py"
+
+      - name: Run Level 4 Evaluation Suite
+        run: node --experimental-strip-types control/cli.ts eval .agents/evaluations/level4_eval.json

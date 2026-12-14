@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rsc-brain": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp",
+      "headersHelper": "python3 \"${CLAUDE_PROJECT_DIR:-.}/01-TOOLS/rsc-brain/mcp_headers.py\""
+    }
+  }
+}
