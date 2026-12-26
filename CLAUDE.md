@@ -3,7 +3,7 @@
 Lee y sigue estrictamente las instrucciones de [AGENTS.md](./AGENTS.md) como fuente de verdad operativa del repositorio.
 
 ## Memoria Única Obligatoria
-- **Usa el brain `gfactory-ai` en `rsc-brain` como única memoria persistente del proyecto** (`mem_context`, `mem_session_start`, `mem_search`, `mem_save`, `brain_propose`), pasando `brain: "gfactory-ai"` en las llamadas.
+- **Usa el brain `rsc-brain` como única memoria persistente del proyecto** (`mem_context`, `mem_session_start`, `mem_search`, `mem_save`, `brain_propose`), sino estuviera configurado advierte que al ser la primera vez habría que configurarlo.
 - **Accede a `rsc-brain` siempre con la configuración de `01-TOOLS/rsc-brain/.env`**, nunca con la registrada de forma global en Claude Code del equipo. El agente no abre ni imprime ese archivo (lectura denegada por el arnés).
 - **Si `gfactory-ai` no está disponible**, avisa al usuario y no leas ni escribas en otro brain como sustituto.
 - **Ignora Engram** o cualquier otro sistema de memoria global externo si estuviera presente en el entorno.
